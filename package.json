@@ -6,6 +6,7 @@
     "verify:delivery-images": "node scripts/verify-athena-delivery-images.mjs",
     "verify:consent-webchat": "node scripts/verify-consent-webchat.mjs",
     "test:web-chat-phone": "node --experimental-strip-types --test tests/web-chat-phone-validation.test.ts",
+    "test:delivery-catalog": "node --experimental-strip-types --test tests/delivery-catalog.test.ts",
     "prebuild": "node scripts/prebuild-stock.js",
     "dev": "next dev",
     "build": "next build",
