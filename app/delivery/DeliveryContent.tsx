@@ -11,14 +11,17 @@ import { deliveryTierRanges, tierRangeText } from "../lib/tierPriceRanges";
 import IndigenousMidtownWebChat from "./IndigenousMidtownWebChat";
 import NearMeFaq from "../components/NearMeFaq";
 import nearMeFaq from "../lib/nearMeFaq.json";
+import { DELIVERY_CATALOG_URL, DELIVERY_STORE_ID, resolveDeliveryCatalog, type DeliveryMenuSnapshot } from "./deliveryCatalog";
 
 type Tier = "SHREDS" | "Budget" | "BC Premium" | "CRAFTS" | "Exotics";
 type PriceOption = { key: string; label: string; price: number };
 type Offer = { kind: "prime_time" | "multi_ounce"; quantity?: number; price?: number; bonus?: string; perUnitPrice?: number; totalPrice?: number };
-type Product = { publicProductId: string; name: string; tier: Tier; category: string; strain: string; thc: string; effects: string[]; description: string | null; images: string[]; priceOptions: PriceOption[]; offers?: Offer[] };
+export type Product = { publicProductId: string; name: string; tier: Tier; category: string; strain: string; thc: string; effects: string[]; description: string | null; images: string[]; priceOptions: PriceOption[]; offers?: Offer[] };
 type Filter = "ALL" | Tier;
 
 const fallbackProducts = menu.products as Product[];
+const shippedSnapshot: DeliveryMenuSnapshot<Product> = { products: fallbackProducts, importedAt: menu.importedAt };
+let lastGood: DeliveryMenuSnapshot<Product> | null = null;
 const filters: Filter[] = ["ALL", "Exotics", "CRAFTS", "BC Premium", "Budget", "SHREDS"];
 const tierOrder: Tier[] = ["Exotics", "CRAFTS", "BC Premium", "Budget", "SHREDS"];
 
@@ -56,8 +59,8 @@ function ProductPricing({ product }: { product: Product }) {
   </div>;
 }
 
-export default function DeliveryContent() {
-  const [products, setProducts] = useState<Product[]>(fallbackProducts);
+export default function DeliveryContent({ initialProducts = fallbackProducts }: { initialProducts?: Product[] }) {
+  const [products, setProducts] = useState<Product[]>(initialProducts);
   const [filter, setFilter] = useState<Filter>("ALL");
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState<Product | null>(null);
@@ -78,12 +81,25 @@ export default function DeliveryContent() {
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch("https://milestone-1-demo.vercel.app/api/catalog?store=IM", { signal: controller.signal })
-      .then((response) => response.ok ? response.json() : Promise.reject())
-      .then((payload) => {
-        if (Array.isArray(payload.products) && payload.products.length >= 50 && payload.products.every((product: Product) => product.publicProductId && product.tier && Array.isArray(product.images))) setProducts(payload.products);
+    fetch(DELIVERY_CATALOG_URL, { signal: controller.signal })
+      .then(async (response) => {
+        let data: Record<string, unknown> | null = null;
+        try { data = await response.json() as Record<string, unknown>; } catch { data = null; }
+        return { status: response.status, data };
       })
-      .catch(() => {});
+      .then(({ status, data }) => {
+        const decided = resolveDeliveryCatalog<Product>({ status, data, storeId: DELIVERY_STORE_ID, saved: lastGood, snapshot: shippedSnapshot });
+        if (decided.source === "live") {
+          lastGood = { products: decided.products, importedAt: decided.importedAt };
+          setProducts(decided.products);
+        } else if (decided.source === "last-good") {
+          setProducts(decided.products);
+        }
+      })
+      .catch((error: unknown) => {
+        if (error instanceof Error && error.name === "AbortError") return;
+        if (lastGood) setProducts(lastGood.products);
+      });
     return () => controller.abort();
   }, []);
 
