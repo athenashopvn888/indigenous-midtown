@@ -124,6 +124,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
+  const chronicMeaningWeed: MetadataRoute.Sitemap = [
+    {
+      url: `${BASE}/resources/what-does-chronic-mean-weed`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+  ];
+
   const guidePages: MetadataRoute.Sitemap = GUIDE_REGISTRY.map((guide) => ({
     url: `${BASE}/guides/${guide.slug}`,
     lastModified: now,
@@ -159,6 +168,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...resourcePages,
     ...capsuleLabelGuide,
     ...cannabutterRecipe,
+    ...chronicMeaningWeed,
     ...seoPages,
     ...guideIndex,
     ...guidePages,
