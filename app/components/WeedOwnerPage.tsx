@@ -1,5 +1,6 @@
 import Link from "next/link";
 import PreferredSourceButton from "./PreferredSourceButton";
+import SixRedLeafTopBanner from "./SixRedLeafTopBanner";
 import styles from "./WeedOwnerPage.module.css";
 
 const storeName = "Indigenous Midtown Cannabis";
@@ -45,6 +46,7 @@ export function WeedOwnerPage() {
   return (
     <main className={styles.page}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <SixRedLeafTopBanner reserveNavSpace={false} />
       <header className={styles.hero}>
         <p className={styles.eyebrow}>Open 24 Hours · Adults 19+ · Broadway / Yonge–Eglinton</p>
         <h1>{storeName} — Weed Info for the Broadway Midtown Walk-In</h1>
