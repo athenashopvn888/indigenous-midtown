@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import styles from "./SixRedLeafTopBanner.module.css";
+import { useSixRedLeafBannerConfig } from "./useSixRedLeafBannerConfig";
 
 const DESKTOP_SRC = "/images/sixredleaf-delivery-desktop.webp";
 const MOBILE_SRC = "/images/sixredleaf-delivery-mobile.webp";
@@ -35,10 +36,12 @@ export default function SixRedLeafTopBanner({
 }) {
   const pathname = usePathname();
   const bannerRef = useRef<HTMLElement>(null);
+  const srl = useSixRedLeafBannerConfig();
   const hiddenOnTv = isTvBoardPath(pathname);
+  const hidden = hiddenOnTv || !srl.visible;
 
   useLayoutEffect(() => {
-    if (hiddenOnTv) return;
+    if (hidden) return;
     const banner = bannerRef.current;
     if (!banner) return;
 
@@ -118,9 +121,9 @@ export default function SixRedLeafTopBanner({
         else entry.el.style.removeProperty("margin-top");
       }
     };
-  }, [hiddenOnTv, pathname, reserveNavSpace]);
+  }, [hidden, pathname, reserveNavSpace]);
 
-  if (hiddenOnTv) return null;
+  if (hidden) return null;
 
   return (
     <aside
@@ -133,7 +136,7 @@ export default function SixRedLeafTopBanner({
       <div className={styles.inner}>
         <a
           className={styles.link}
-          href="https://sixredleaf.com/delivery"
+          href={srl.href}
           target="_blank"
           rel="sponsored noopener noreferrer"
           aria-label={LINK_LABEL}
@@ -141,7 +144,7 @@ export default function SixRedLeafTopBanner({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             className={`${styles.image} ${styles.desktopImage}`}
-            src={DESKTOP_SRC}
+            src={srl.desktopImage ?? DESKTOP_SRC}
             alt={IMAGE_ALT}
             width={1440}
             height={480}
@@ -150,7 +153,7 @@ export default function SixRedLeafTopBanner({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             className={`${styles.image} ${styles.mobileImage}`}
-            src={MOBILE_SRC}
+            src={srl.mobileImage ?? MOBILE_SRC}
             alt={IMAGE_ALT}
             width={800}
             height={800}
