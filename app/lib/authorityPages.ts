@@ -63,6 +63,11 @@ export const AUTHORITY_PAGES = {
     faqs: [
       { q: "Where can I see current cigarette listings?", a: "Open the live cigarette category before visiting because pack and carton listings can change." },
       { q: "What identification is required?", a: "Adults 19+ need government-issued photo ID at the store." },
+      { q: "Where is Indigenous Midtown Cannabis for native cigarette packs and cartons near Yonge–Eglinton?", a: "Walk in at 93 Broadway Ave, Toronto, ON M4S 2A2, east of Yonge Street near Redpath Avenue in the Yonge–Eglinton Midtown grid." },
+      { q: "Is the Broadway Avenue walk-in open 24 hours for cigarette packs and cartons?", a: "Yes. The 93 Broadway Ave storefront is listed open 24 hours, seven days a week, for adult walk-in pickup." },
+      { q: "Where can I see live pack and carton prices for this Midtown store?", a: "The live product cards on this page and the cigarette category menu show the current Broadway Avenue pack and carton listings and posted prices." },
+      { q: "How can I check in-store cigarette stock before visiting Broadway Avenue?", a: "Open the live cigarette cards on this page shortly before you walk in, then confirm at the counter because in-store stock can change during the day." },
+      { q: "Is cigarette shopping at this Yonge–Eglinton store walk-in pickup only?", a: "Yes. Packs and cartons are for in-store pickup at 93 Broadway Ave. Adults 19+ need valid photo ID at the door." },
     ],
   },
   nicotine: {
