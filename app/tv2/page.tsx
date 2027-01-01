@@ -1,4 +1,5 @@
 "use client";
+import SetbCard from "./SetbCard";
 import { isNicotineItem } from "../tv/flashMessages";
 import { useState, useEffect, useCallback, useRef } from "react";
 import HiringRibbon from "../components/HiringRibbon";
@@ -393,6 +394,9 @@ export default function TV2Page() {
                 );
               }
 
+              if (card.id === "CIGARETTES" && cigBoard?.showOffer && filtered.length) {
+                return <SetbCard postersOn={!daytime} key={card.id} title={title} items={filtered} />;
+              }
               return (
                 <ItemCard key={card.id} title={title} accent={card.accent}
                   items={filtered} hiIdx={highlights[card.id]||0} preset={card.preset}
